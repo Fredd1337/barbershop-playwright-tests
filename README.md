@@ -4,6 +4,8 @@
 
 A QA automation portfolio covering public appointment booking and staff workflows. The [Python + pytest suite](https://github.com/Fredd1337/barbershop-pytest-tests) covers the same cases against the same application.
 
+Explore the application on Cloudflare preview. [Public website](https://cabinet74-preview.barbershop-project.workers.dev/) · [Admin login](https://cabinet74-preview.barbershop-project.workers.dev/admin/login)
+
 ## Start with the code
 
 - [Booking UI specs](tests/ui/booking/appointment.spec.ts) and [booking API specs](tests/api/booking/booking.spec.ts) read as named business steps with Playwright's `test.step`.
