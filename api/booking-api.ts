@@ -1,14 +1,11 @@
 import type { APIRequestContext } from "@playwright/test";
-import { catalog, slotStart, type customer } from "./data";
-
-export type Contact = ReturnType<typeof customer>;
+import { catalog, slotStart, type Contact } from "../support/data";
 export type Appointment = {
   id: number;
   startsAt: string;
   endsAt: string;
   status: string;
 };
-export type BookingFailure = { error: { code: string } };
 type Slots = { slots: { startsAt: string; endsAt: string }[] };
 
 export class BookingApi {

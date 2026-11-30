@@ -11,6 +11,12 @@ if (
   );
 }
 
+const uiUse = {
+  locale: "uk-UA",
+  timezoneId: "Europe/Kyiv",
+  screenshot: "only-on-failure",
+} as const;
+
 export default defineConfig({
   testDir: "./tests",
   forbidOnly: Boolean(process.env.CI),
@@ -23,17 +29,20 @@ export default defineConfig({
   ],
   use: {
     baseURL: target.origin,
-    locale: "uk-UA",
-    timezoneId: "Europe/Kyiv",
     trace: "retain-on-failure",
-    screenshot: "only-on-failure",
   },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "api", testMatch: "**/api/*.spec.ts" },
+    {
+      name: "chromium",
+      testMatch: "**/ui/*.spec.ts",
+      use: { ...uiUse, ...devices["Desktop Chrome"] },
+    },
     {
       name: "webkit-393",
       testMatch: "**/ui/*.spec.ts",
       use: {
+        ...uiUse,
         ...devices["iPhone 14 Pro"],
         defaultBrowserType: "webkit",
         viewport: { width: 393, height: 852 },
@@ -43,6 +52,7 @@ export default defineConfig({
       name: "webkit-440",
       testMatch: "**/ui/*.spec.ts",
       use: {
+        ...uiUse,
         ...devices["iPhone 14 Pro"],
         defaultBrowserType: "webkit",
         viewport: { width: 440, height: 956 },

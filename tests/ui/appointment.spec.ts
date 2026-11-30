@@ -1,81 +1,31 @@
-import { expect, test } from "../../fixtures/test";
-import { expectNoPageOverflow } from "../../pages/controls";
-import { catalog, customer, slotStart } from "../../support/data";
+import { test } from "../../fixtures/ui";
 
 test("Q01-01 · customer books and staff reschedules and cancels", async ({
-  page,
-  book,
-  staff,
-  api,
-  date,
+  bookingLifecycle,
 }) => {
-  const client = customer();
-  const original = slotStart(date, "15:00");
-  const moved = slotStart(date, "16:00");
-
-  await book.openSlots(catalog.ownerId, catalog.serviceId, date);
-  await expectNoPageOverflow(page);
-  await book.confirm(original, client);
-  await expect(book.confirmation).toBeVisible();
-
-  await staff.login("ADMIN");
-  await staff.openCalendar(date);
-  await expect(staff.calendarHeading).toBeVisible();
-  await expectNoPageOverflow(page);
-  await staff.clientLink(client.name).click();
-  await expect(staff.startTime).toHaveAttribute("datetime", original);
-  await expect(staff.clientDetail(client.phone)).toBeVisible();
-  await expect(staff.clientDetail(client.email)).toBeVisible();
-  expect(await api.availableStarts(date)).not.toContain(original);
-
-  await staff.openMove();
-  await expectNoPageOverflow(page);
-  await staff.moveTo(moved);
-  await expect(staff.startTime).toHaveAttribute("datetime", moved);
-  const afterMove = await api.availableStarts(date);
-  expect(afterMove).toContain(original);
-  expect(afterMove).not.toContain(moved);
-
-  await staff.cancel();
-  await expect(staff.status).toHaveText("Скасовано");
-  expect(await api.availableStarts(date)).toContain(moved);
+  await test.step("The customer books a slot and sees confirmation", () =>
+    bookingLifecycle.bookAndVerifyConfirmation());
+  await test.step("The administrator finds the confirmed booking in the calendar", () =>
+    bookingLifecycle.openConfirmedAppointmentAsAdmin());
+  await test.step("Rescheduling releases the original slot and reserves the new one", () =>
+    bookingLifecycle.rescheduleAndVerifyAvailability());
+  await test.step("Cancellation releases the new slot", () =>
+    bookingLifecycle.cancelAndVerifySlotReleased());
 });
 
 test("Q01-02 · a barber sees only their appointments and no customer contacts", async ({
-  page,
-  staff,
-  api,
-  date,
+  staffAccess,
 }) => {
-  const ownClient = customer();
-  const otherClient = customer();
-  const own = await api.seedAppointment(
-    date,
-    "14:00",
-    ownClient,
-    catalog.ownerId,
-  );
-  const other = await api.seedAppointment(
-    date,
-    "14:00",
-    otherClient,
-    catalog.otherId,
-  );
+  const { ownId, otherId } =
+    await test.step("Prepare an appointment for each barber", () =>
+      staffAccess.seedAppointments());
 
-  await staff.openAppointment(own.id);
-  await expect(page).toHaveURL(/\/admin\/login$/);
-  await staff.login("BARBER");
-  await staff.openCalendar(date);
-  await expect(staff.clientLink(ownClient.name)).toBeVisible();
-  await expect(staff.clientLink(otherClient.name)).toHaveCount(0);
-  await expectNoPageOverflow(page);
-
-  await staff.clientLink(ownClient.name).click();
-  await expect(staff.appointmentHeading(own.id)).toBeVisible();
-  await expect(staff.clientDetail(ownClient.name)).toBeVisible();
-  await expect(staff.clientDetail(ownClient.phone)).toHaveCount(0);
-  await expect(staff.clientDetail(ownClient.email)).toHaveCount(0);
-  const denied = await staff.openAppointment(other.id);
-  expect(denied?.status()).toBe(404);
-  await expect(staff.clientDetail(otherClient.name)).toHaveCount(0);
+  await test.step("A guest is redirected to staff sign-in", () =>
+    staffAccess.expectGuestRedirect(ownId));
+  await test.step("The barber sees only their own appointment in the calendar", () =>
+    staffAccess.openCalendarAndVerifyBarberScope());
+  await test.step("The barber can open their appointment with contact details hidden", () =>
+    staffAccess.expectOwnAppointmentWithoutContacts(ownId));
+  await test.step("Opening the other barber’s appointment returns 404", () =>
+    staffAccess.expectOtherAppointmentDenied(otherId));
 });

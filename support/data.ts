@@ -47,6 +47,8 @@ export function customer() {
   };
 }
 
+export type Contact = ReturnType<typeof customer>;
+
 export function credentials(role: "ADMIN" | "BARBER") {
   const email = process.env[`BOOKING_DEMO_${role}_EMAIL`];
   const password = process.env[`BOOKING_DEMO_${role}_PASSWORD`];

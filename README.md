@@ -6,25 +6,25 @@ A QA automation portfolio covering public appointment booking and staff workflow
 
 ## Start with the code
 
-- [Booking lifecycle and staff access](tests/ui/appointment.spec.ts) expresses each journey as business actions and assertions. The booking lifecycle checks that moving or canceling an appointment changes the public availability API.
-- [Booking Page Object](pages/booking-page.ts) and [Staff Page Object](pages/staff-page.ts) initialize fixed locators in their constructors and use methods for data-driven locators. [Shared controls](pages/controls.ts) select custom dropdown options by stable test IDs and check for horizontal overflow.
-- [Playwright fixtures](fixtures/test.ts) give each test a new browser context or API request context and select the test date for the active project. [Test data helpers](support/data.ts) use the studio’s timezone and generate synthetic contacts.
-- [API cases](tests/api/booking.spec.ts) validate the HTTP contract through the [booking client](support/booking-api.ts). The concurrency test sends both requests before awaiting the results.
-- [Playwright configuration](playwright.config.ts) defines the browser matrix, report formats, and failure artifacts.
+- [UI specs](tests/ui/appointment.spec.ts) and [API specs](tests/api/booking.spec.ts) read as named business steps with Playwright's `test.step`.
+- [UI flows](flows/ui) coordinate Page Objects, setup through the API, and assertions. [API flow](flows/api/booking-flow.ts) handles request sequences and verifies responses through the [booking client](api/booking-api.ts).
+- [UI fixtures](fixtures/ui.ts) inject a browser page and Page Objects. [API fixtures](fixtures/api.ts) inject a standalone HTTP request context without a browser.
+- [Page Objects](pages) keep fixed locators in constructors and resolve data-driven locators with methods. [Test data helpers](support/data.ts) use the studio’s timezone and generate synthetic contacts.
+- [Playwright configuration](playwright.config.ts) defines one HTTP-only project, three browser projects, and HTML and JUnit reports.
 
 ## Coverage
 
-| Case   | What the test verifies                                                                                                                                                         | Desktop Chromium | WebKit 393 × 852 | WebKit 440 × 956 |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------: | :--------------: | :--------------: |
-| Q01-01 | Customer books through the public form. Admin finds the appointment in the calendar, reschedules it, and cancels it. Availability releases the correct slot after each change. |        ✓         |        ✓         |        ✓         |
-| Q01-02 | Guests are redirected to login. A barber can view their own appointment without customer contacts and receives a 404 for another barber’s appointment.                         |        ✓         |        ✓         |        ✓         |
-| Q01-03 | Two simultaneous requests for one slot yield one confirmation and one conflict. The reserved slot disappears from availability.                                                |        ✓         |                  |                  |
-| Q01-04 | A service can finish at the start of a break. A booking that overlaps that break is rejected.                                                                                  |        ✓         |                  |                  |
-| Q01-05 | Availability rejects malformed dates. Availability and reservation both reject past dates.                                                                                     |        ✓         |                  |                  |
+| Case   | What the test verifies                                                                                                                                                         | HTTP API | Desktop Chromium | WebKit 393 × 852 | WebKit 440 × 956 |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------: | :--------------: | :--------------: | :--------------: |
+| Q01-01 | Customer books through the public form. Admin finds the appointment in the calendar, reschedules it, and cancels it. Availability releases the correct slot after each change. |          |        ✓         |        ✓         |        ✓         |
+| Q01-02 | Guests are redirected to login. A barber can view their own appointment without customer contacts and receives a 404 for another barber’s appointment.                         |          |        ✓         |        ✓         |        ✓         |
+| Q01-03 | Two simultaneous requests for one slot yield one confirmation and one conflict. The reserved slot disappears from availability.                                                |    ✓     |                  |                  |                  |
+| Q01-04 | A service can finish at the start of a break. A booking that overlaps that break is rejected.                                                                                  |    ✓     |                  |                  |                  |
+| Q01-05 | Availability rejects malformed dates. Availability and reservation both reject past dates.                                                                                     |    ✓     |                  |                  |                  |
 
-The API cases run once per suite because they exercise the same server for each browser. Both UI cases check horizontal page overflow. WebKit uses iPhone emulation.
+The HTTP API project sends requests directly to the server. Both UI cases check horizontal page overflow. WebKit uses iPhone emulation.
 
-Verified on 30 November 2026 against the production build and PostgreSQL 17. All nine test executions passed across the three profiles.
+Verified on 30 November 2026 against the production build and PostgreSQL 17. All nine test executions passed across the API and three UI projects.
 
 ## Test environment
 
@@ -49,6 +49,8 @@ npm run check
 npm test -- --list
 npm test
 ```
+
+For API coverage without browser binaries, run `npm test -- --project=api` after `npm ci`.
 
 On a fresh Linux machine, add `--with-deps` to the browser install command. For a targeted run against a fresh database, use `npm test -- --project=webkit-393 --grep Q01-01`.
 

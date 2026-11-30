@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import type { Contact } from "../support/booking-api";
+import type { Contact } from "../support/data";
 import { SelectControl } from "./controls";
 
 export class BookingPage {
