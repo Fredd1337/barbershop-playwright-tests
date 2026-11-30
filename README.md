@@ -6,10 +6,10 @@ A QA automation portfolio covering public appointment booking and staff workflow
 
 ## Start with the code
 
-- [UI specs](tests/ui/appointment.spec.ts) and [API specs](tests/api/booking.spec.ts) read as named business steps with Playwright's `test.step`.
-- [UI flows](flows/ui) coordinate Page Objects, setup through the API, and assertions. [API flow](flows/api/booking-flow.ts) handles request sequences and verifies responses through the [booking client](api/booking-api.ts).
-- [UI fixtures](fixtures/ui.ts) inject a browser page and Page Objects. [API fixtures](fixtures/api.ts) inject a standalone HTTP request context without a browser.
-- [Page Objects](pages) keep fixed locators in constructors and resolve data-driven locators with methods. [Test data helpers](support/data.ts) use the studio’s timezone and generate synthetic contacts.
+- [Booking UI specs](tests/booking/appointment.spec.ts) and [booking API specs](tests/api/booking/booking.spec.ts) read as named business steps with Playwright's `test.step`.
+- [UI flows](flows/booking) coordinate page actions and assertions. The [API flow](flows/api/booking/bookingApi.flow.ts) runs HTTP scenarios and prepares appointments through the [booking model](api-methods/booking/bookingModel.ts).
+- Specs import the matching [API fixture index](fixtures/booking/api/index.fixtures.ts) or [UI fixture index](fixtures/booking/ui/index.fixtures.ts). The UI index extends the API index. Only UI fixtures depend on a browser page.
+- [Page Objects](pages/booking) keep fixed locators in constructors and use reusable [components](components). [Helpers](helpers) handle dates and overflow checks. [Constants](constants) identify the seeded catalog, and [test data](test-data) defines scenario values and creates synthetic contacts.
 - [Playwright configuration](playwright.config.ts) defines one HTTP-only project, three browser projects, and HTML and JUnit reports.
 
 ## Coverage

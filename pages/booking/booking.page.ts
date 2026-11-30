@@ -1,6 +1,6 @@
-import type { Locator, Page } from "@playwright/test";
-import type { Contact } from "../support/data";
-import { SelectControl } from "./controls";
+import type { Locator, Page } from '@playwright/test';
+import type { Contact } from '@/types/booking';
+import { SelectControl } from '@/components/select.component';
 
 export class BookingPage {
   readonly confirmation: Locator;
@@ -17,28 +17,28 @@ export class BookingPage {
   private readonly confirmButton: Locator;
 
   constructor(private readonly page: Page) {
-    this.confirmation = page.getByRole("heading", {
-      name: "Запис підтверджено",
+    this.confirmation = page.getByRole('heading', {
+      name: 'Запис підтверджено',
     });
-    this.barberSelect = new SelectControl(page, "booking-barber");
-    this.serviceSelect = new SelectControl(page, "booking-service");
-    this.dateValue = page.getByTestId("booking-date-value");
-    this.dateTrigger = page.getByTestId("booking-date");
-    this.nextMonth = page.getByTestId("booking-date-next-month");
-    this.findSlotsButton = page.getByRole("button", {
-      name: "Знайти вільний час",
+    this.barberSelect = new SelectControl(page, 'booking-barber');
+    this.serviceSelect = new SelectControl(page, 'booking-service');
+    this.dateValue = page.getByTestId('booking-date-value');
+    this.dateTrigger = page.getByTestId('booking-date');
+    this.nextMonth = page.getByTestId('booking-date-next-month');
+    this.findSlotsButton = page.getByRole('button', {
+      name: 'Знайти вільний час',
     });
-    this.contactGroup = page.getByRole("group", { name: "Час і контакти" });
-    this.nameInput = page.getByLabel("Ім’я", { exact: true });
-    this.phoneInput = page.getByLabel("Телефон", { exact: true });
-    this.emailInput = page.getByLabel("Електронна пошта (необов’язково)");
-    this.confirmButton = page.getByRole("button", {
-      name: "Підтвердити запис",
+    this.contactGroup = page.getByRole('group', { name: 'Час і контакти' });
+    this.nameInput = page.getByLabel('Ім’я', { exact: true });
+    this.phoneInput = page.getByLabel('Телефон', { exact: true });
+    this.emailInput = page.getByLabel('Електронна пошта (необов’язково)');
+    this.confirmButton = page.getByRole('button', {
+      name: 'Підтвердити запис',
     });
   }
 
   async openSlots(barberId: number, serviceId: number, date: string) {
-    await this.page.goto("/booking");
+    await this.page.goto('/booking');
     await this.barberSelect.choose(barberId);
     await this.serviceSelect.choose(serviceId);
 

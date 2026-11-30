@@ -1,11 +1,11 @@
-import tseslint from "typescript-eslint";
+import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ["playwright-report/**", "test-results/**"] },
+  { ignores: ['playwright-report/**', 'test-results/**'] },
   ...tseslint.configs.recommended,
   {
-    files: ["**/*.ts"],
+    files: ['**/*.ts'],
     languageOptions: { parserOptions: { projectService: true } },
-    rules: { "@typescript-eslint/no-floating-promises": "error" },
+    rules: { '@typescript-eslint/no-floating-promises': 'error' },
   },
 );

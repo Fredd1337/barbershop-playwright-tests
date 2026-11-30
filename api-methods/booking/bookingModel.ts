@@ -1,14 +1,9 @@
-import type { APIRequestContext } from "@playwright/test";
-import { catalog, slotStart, type Contact } from "../support/data";
-export type Appointment = {
-  id: number;
-  startsAt: string;
-  endsAt: string;
-  status: string;
-};
-type Slots = { slots: { startsAt: string; endsAt: string }[] };
+import type { APIRequestContext } from '@playwright/test';
+import { catalog } from '@/constants/booking';
+import { slotStart } from '@/helpers/booking/time';
+import type { Appointment, AppointmentSlots, Contact } from '@/types/booking';
 
-export class BookingApi {
+export class BookingModel {
   constructor(private readonly request: APIRequestContext) {}
 
   private query(date: string, barberId: number) {
@@ -21,7 +16,7 @@ export class BookingApi {
   }
 
   async slots(date: string, barberId = catalog.ownerId) {
-    return this.request.get("/api/booking/slots", {
+    return this.request.get('/api/booking/slots', {
       params: this.query(date, barberId),
     });
   }
@@ -32,7 +27,7 @@ export class BookingApi {
       throw new Error(
         `Slot lookup for ${date} failed with HTTP ${response.status()}.`,
       );
-    const body: Slots = await response.json();
+    const body: AppointmentSlots = await response.json();
     return body.slots.map(({ startsAt }) => startsAt);
   }
 
@@ -42,7 +37,7 @@ export class BookingApi {
     contact: Contact,
     barberId = catalog.ownerId,
   ) {
-    return this.request.post("/api/booking/appointments", {
+    return this.request.post('/api/booking/appointments', {
       data: {
         ...this.query(date, barberId),
         ...contact,

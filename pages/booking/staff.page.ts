@@ -1,6 +1,8 @@
-import { expect, type Locator, type Page } from "@playwright/test";
-import { credentials } from "../support/data";
-import { SelectControl } from "./controls";
+import { expect, type Locator, type Page } from '@playwright/test';
+import { credentials } from '@/config/env';
+import { SelectControl } from '@/components/select.component';
+
+import type { StaffRole } from '@/types/booking';
 
 export class StaffPage {
   readonly calendarHeading: Locator;
@@ -18,36 +20,36 @@ export class StaffPage {
   private readonly applyStatusButton: Locator;
 
   constructor(private readonly page: Page) {
-    this.calendarHeading = page.getByRole("heading", {
-      name: "Календар записів",
+    this.calendarHeading = page.getByRole('heading', {
+      name: 'Календар записів',
     });
-    this.startTime = page.getByTestId("staff-appointment-start");
-    this.status = page.getByTestId("staff-appointment-status");
-    this.calendarAppointments = page.getByTestId("staff-calendar-appointment");
-    this.loginEmail = page.getByLabel("Email");
-    this.loginPassword = page.getByLabel("Пароль");
-    this.loginButton = page.getByRole("button", {
-      name: "Увійти",
+    this.startTime = page.getByTestId('staff-appointment-start');
+    this.status = page.getByTestId('staff-appointment-status');
+    this.calendarAppointments = page.getByTestId('staff-calendar-appointment');
+    this.loginEmail = page.getByLabel('Email');
+    this.loginPassword = page.getByLabel('Пароль');
+    this.loginButton = page.getByRole('button', {
+      name: 'Увійти',
       exact: true,
     });
-    this.moveLink = page.getByRole("link", { name: "Перенести запис" });
-    this.moveHeading = page.getByRole("heading", {
+    this.moveLink = page.getByRole('link', { name: 'Перенести запис' });
+    this.moveHeading = page.getByRole('heading', {
       name: /^Перенести запис №/,
     });
-    this.slotSelect = new SelectControl(page, "staff-slot");
-    this.moveButton = page.getByRole("button", { name: "Перенести запис" });
-    this.statusSelect = new SelectControl(page, "staff-status");
-    this.applyStatusButton = page.getByRole("button", {
-      name: "Змінити статус",
+    this.slotSelect = new SelectControl(page, 'staff-slot');
+    this.moveButton = page.getByRole('button', { name: 'Перенести запис' });
+    this.statusSelect = new SelectControl(page, 'staff-status');
+    this.applyStatusButton = page.getByRole('button', {
+      name: 'Змінити статус',
     });
   }
 
   clientLink(name: string) {
-    return this.calendarAppointments.and(this.page.getByRole("link", { name }));
+    return this.calendarAppointments.and(this.page.getByRole('link', { name }));
   }
 
   appointmentHeading(id: number) {
-    return this.page.getByRole("heading", {
+    return this.page.getByRole('heading', {
       name: `Запис №${id}`,
       exact: true,
     });
@@ -65,9 +67,9 @@ export class StaffPage {
     return this.page.goto(`/admin/appointments/${id}`);
   }
 
-  async login(role: "ADMIN" | "BARBER") {
+  async login(role: StaffRole) {
     const account = credentials(role);
-    await this.page.goto("/admin/login");
+    await this.page.goto('/admin/login');
     await this.loginEmail.fill(account.email);
     await this.loginPassword.fill(account.password);
     await this.loginButton.click();
@@ -85,7 +87,7 @@ export class StaffPage {
   }
 
   async cancel() {
-    await this.statusSelect.choose("CANCELLED");
+    await this.statusSelect.choose('CANCELLED');
     await this.applyStatusButton.click();
   }
 }

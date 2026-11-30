@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from "@playwright/test";
+import { type Locator, type Page } from '@playwright/test';
 
 export class SelectControl {
   private readonly trigger: Locator;
@@ -14,16 +14,4 @@ export class SelectControl {
     await this.trigger.click();
     await this.page.getByTestId(`${this.testId}-option-${value}`).click();
   }
-}
-
-export async function expectNoPageOverflow(page: Page) {
-  await expect
-    .poll(() =>
-      page.evaluate(
-        () =>
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
-      ),
-    )
-    .toBeLessThanOrEqual(0);
 }

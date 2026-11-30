@@ -3,6 +3,8 @@
     "target": "ES2022",
     "module": "NodeNext",
     "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "paths": { "@/*": ["./*"] },
     "noEmit": true,
     "types": ["node"],
     "skipLibCheck": true
