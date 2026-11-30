@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { credentials } from '@/config/env';
-import { SelectControl } from '@/components/select.component';
+import { credentials } from '@/config/ui/staffAuth';
+import { SelectControl } from '@/components/ui/select.component';
 
 import type { StaffRole } from '@/types/booking';
 

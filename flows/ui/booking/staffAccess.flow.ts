@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
-import { expectNoPageOverflow } from '@/helpers/common/uiChecks';
-import type { StaffPage } from '@/pages/booking/staff.page';
+import { expectNoPageOverflow } from '@/helpers/ui/uiChecks';
+import type { StaffPage } from '@/pages/ui/booking/staff.page';
 import type { StaffAppointment } from '@/types/booking';
 
 export class StaffAccessFlow {

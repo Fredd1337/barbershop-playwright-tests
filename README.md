@@ -6,11 +6,11 @@ A QA automation portfolio covering public appointment booking and staff workflow
 
 ## Start with the code
 
-- [Booking UI specs](tests/booking/appointment.spec.ts) and [booking API specs](tests/api/booking/booking.spec.ts) read as named business steps with Playwright's `test.step`.
-- [UI flows](flows/booking) coordinate page actions and assertions. The [API flow](flows/api/booking/bookingApi.flow.ts) runs HTTP scenarios and prepares appointments through the [booking model](api-methods/booking/bookingModel.ts).
+- [Booking UI specs](tests/ui/booking/appointment.spec.ts) and [booking API specs](tests/api/booking/booking.spec.ts) read as named business steps with Playwright's `test.step`.
+- [UI flows](flows/ui/booking) coordinate page actions and assertions. The [API flow](flows/api/booking/bookingApi.flow.ts) runs HTTP scenarios and prepares appointments through the [booking model](api-methods/booking/bookingModel.ts).
 - Specs import the matching [API fixture index](fixtures/booking/api/index.fixtures.ts) or [UI fixture index](fixtures/booking/ui/index.fixtures.ts). The UI index extends the API index. Only UI fixtures depend on a browser page.
-- [Page Objects](pages/booking) keep fixed locators in constructors and use reusable [components](components). [Helpers](helpers) handle dates and overflow checks. [Constants](constants) identify the seeded catalog, and [test data](test-data) defines scenario values and creates synthetic contacts.
-- [Playwright configuration](playwright.config.ts) defines one HTTP-only project, three browser projects, and HTML and JUnit reports.
+- [Page Objects](pages/ui/booking) keep fixed locators in constructors and use reusable [components](components/ui). [Booking helpers](helpers/booking) handle dates, and [UI helpers](helpers/ui) check for overflow. [Constants](constants) identify the seeded catalog, and [test data](test-data) defines scenario values and creates synthetic contacts.
+- [Playwright configuration](playwright.config.ts) registers one HTTP-only project and three [browser projects](config/ui/projects.ts). It writes HTML and JUnit reports.
 
 ## Coverage
 

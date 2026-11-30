@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import type { Contact } from '@/types/booking';
-import { SelectControl } from '@/components/select.component';
+import { SelectControl } from '@/components/ui/select.component';
 
 export class BookingPage {
   readonly confirmation: Locator;

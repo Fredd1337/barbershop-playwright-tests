@@ -1,5 +1,3 @@
-import type { StaffRole } from '@/types/booking';
-
 const target = new URL(process.env.E2E_BASE_URL ?? 'http://localhost:3100');
 if (
   target.protocol !== 'http:' ||
@@ -12,13 +10,3 @@ if (
 }
 
 export const targetUrl = target.origin;
-
-export function credentials(role: StaffRole) {
-  const email = process.env[`BOOKING_DEMO_${role}_EMAIL`];
-  const password = process.env[`BOOKING_DEMO_${role}_PASSWORD`];
-  if (!email || !password)
-    throw new Error(
-      `Set the seeded ${role} credentials before running UI tests.`,
-    );
-  return { email, password };
-}

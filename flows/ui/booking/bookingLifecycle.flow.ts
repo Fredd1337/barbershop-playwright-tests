@@ -2,9 +2,9 @@ import { expect, type Page } from '@playwright/test';
 import type { BookingModel } from '@/api-methods/booking/bookingModel';
 import { catalog } from '@/constants/booking';
 import { slotStart } from '@/helpers/booking/time';
-import { expectNoPageOverflow } from '@/helpers/common/uiChecks';
-import type { BookingPage } from '@/pages/booking/booking.page';
-import type { StaffPage } from '@/pages/booking/staff.page';
+import { expectNoPageOverflow } from '@/helpers/ui/uiChecks';
+import type { BookingPage } from '@/pages/ui/booking/booking.page';
+import type { StaffPage } from '@/pages/ui/booking/staff.page';
 import { bookingCases, customer } from '@/test-data/booking';
 
 export class BookingLifecycleFlow {
