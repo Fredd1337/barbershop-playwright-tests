@@ -7,7 +7,7 @@ A QA automation portfolio covering public appointment booking and staff workflow
 ## Start with the code
 
 - [Booking lifecycle and staff access](tests/ui/appointment.spec.ts) expresses each journey as business actions and assertions. The booking lifecycle checks that moving or canceling an appointment changes the public availability API.
-- [Booking Page Object](pages/booking-page.ts) and [Staff Page Object](pages/staff-page.ts) encapsulate accessible locators and interactions. [Shared controls](pages/controls.ts) handle the custom dropdown and overflow check.
+- [Booking Page Object](pages/booking-page.ts) and [Staff Page Object](pages/staff-page.ts) initialize fixed locators in their constructors and use methods for data-driven locators. [Shared controls](pages/controls.ts) select custom dropdown options by stable test IDs and check for horizontal overflow.
 - [Playwright fixtures](fixtures/test.ts) give each test a new browser context or API request context and select the test date for the active project. [Test data helpers](support/data.ts) use the studio’s timezone and generate synthetic contacts.
 - [API cases](tests/api/booking.spec.ts) validate the HTTP contract through the [booking client](support/booking-api.ts). The concurrency test sends both requests before awaiting the results.
 - [Playwright configuration](playwright.config.ts) defines the browser matrix, report formats, and failure artifacts.

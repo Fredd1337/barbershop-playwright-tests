@@ -1,14 +1,19 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
-export async function chooseOption(
-  page: Page,
-  label: string,
-  option: string | RegExp,
-) {
-  await page.getByRole("button", { name: new RegExp(`^${label} `) }).click();
-  await page
-    .getByRole("option", { name: option, exact: typeof option === "string" })
-    .click();
+export class SelectControl {
+  private readonly trigger: Locator;
+
+  constructor(
+    private readonly page: Page,
+    private readonly testId: string,
+  ) {
+    this.trigger = page.getByTestId(testId);
+  }
+
+  async choose(value: number | string) {
+    await this.trigger.click();
+    await this.page.getByTestId(`${this.testId}-option-${value}`).click();
+  }
 }
 
 export async function expectNoPageOverflow(page: Page) {

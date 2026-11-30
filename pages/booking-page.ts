@@ -1,44 +1,70 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import type { Contact } from "../support/booking-api";
-import { chooseOption } from "./controls";
+import { SelectControl } from "./controls";
 
 export class BookingPage {
-  constructor(private readonly page: Page) {}
+  readonly confirmation: Locator;
+  private readonly barberSelect: SelectControl;
+  private readonly serviceSelect: SelectControl;
+  private readonly dateValue: Locator;
+  private readonly dateTrigger: Locator;
+  private readonly nextMonth: Locator;
+  private readonly findSlotsButton: Locator;
+  private readonly contactGroup: Locator;
+  private readonly nameInput: Locator;
+  private readonly phoneInput: Locator;
+  private readonly emailInput: Locator;
+  private readonly confirmButton: Locator;
 
-  confirmation = () =>
-    this.page.getByRole("heading", { name: "Запис підтверджено" });
-
-  async openSlots(barber: string, service: string, date: string) {
-    await this.page.goto("/booking");
-    await chooseOption(this.page, "Майстер", barber);
-    await chooseOption(this.page, "Послуга", service);
-    const selected = await this.page.locator('input[name="date"]').inputValue();
-    await this.page.getByRole("button", { name: /^Дата / }).click();
-    if (selected.slice(0, 7) !== date.slice(0, 7)) {
-      await this.page.getByRole("button", { name: "Наступний місяць" }).click();
-    }
-    const label = await this.page.evaluate(
-      (iso) =>
-        new Intl.DateTimeFormat("uk-UA", {
-          dateStyle: "full",
-          timeZone: "UTC",
-        }).format(new Date(iso)),
-      date,
-    );
-    await this.page.getByRole("button", { name: label, exact: true }).click();
-    await this.page.getByRole("button", { name: "Знайти вільний час" }).click();
-    await this.page.getByRole("group", { name: "Час і контакти" }).waitFor();
+  constructor(private readonly page: Page) {
+    this.confirmation = page.getByRole("heading", {
+      name: "Запис підтверджено",
+    });
+    this.barberSelect = new SelectControl(page, "booking-barber");
+    this.serviceSelect = new SelectControl(page, "booking-service");
+    this.dateValue = page.getByTestId("booking-date-value");
+    this.dateTrigger = page.getByTestId("booking-date");
+    this.nextMonth = page.getByTestId("booking-date-next-month");
+    this.findSlotsButton = page.getByRole("button", {
+      name: "Знайти вільний час",
+    });
+    this.contactGroup = page.getByRole("group", { name: "Час і контакти" });
+    this.nameInput = page.getByLabel("Ім’я", { exact: true });
+    this.phoneInput = page.getByLabel("Телефон", { exact: true });
+    this.emailInput = page.getByLabel("Електронна пошта (необов’язково)");
+    this.confirmButton = page.getByRole("button", {
+      name: "Підтвердити запис",
+    });
   }
 
-  async confirm(time: string, contact: Contact) {
-    await this.page.getByText(time, { exact: true }).click();
-    await this.page.getByLabel("Ім’я", { exact: true }).fill(contact.name);
-    await this.page
-      .getByLabel("Телефон", { exact: true })
-      .fill(contact.phone.slice(4));
-    await this.page
-      .getByLabel("Електронна пошта (необов’язково)")
-      .fill(contact.email);
-    await this.page.getByRole("button", { name: "Підтвердити запис" }).click();
+  async openSlots(barberId: number, serviceId: number, date: string) {
+    await this.page.goto("/booking");
+    await this.barberSelect.choose(barberId);
+    await this.serviceSelect.choose(serviceId);
+
+    const selected = await this.dateValue.inputValue();
+    await this.dateTrigger.click();
+    if (selected.slice(0, 7) !== date.slice(0, 7)) {
+      await this.nextMonth.click();
+    }
+    await this.dateOption(date).click();
+    await this.findSlotsButton.click();
+    await this.contactGroup.waitFor();
+  }
+
+  async confirm(startsAt: string, contact: Contact) {
+    await this.slot(startsAt).click();
+    await this.nameInput.fill(contact.name);
+    await this.phoneInput.fill(contact.phone.slice(4));
+    await this.emailInput.fill(contact.email);
+    await this.confirmButton.click();
+  }
+
+  private dateOption(date: string) {
+    return this.page.getByTestId(`booking-date-day-${date}`);
+  }
+
+  private slot(startsAt: string) {
+    return this.page.getByTestId(`booking-slot-${startsAt}`);
   }
 }

@@ -13,31 +13,31 @@ test("Q01-01 · customer books and staff reschedules and cancels", async ({
   const original = slotStart(date, "15:00");
   const moved = slotStart(date, "16:00");
 
-  await book.openSlots(catalog.owner.name, catalog.serviceName, date);
+  await book.openSlots(catalog.ownerId, catalog.serviceId, date);
   await expectNoPageOverflow(page);
-  await book.confirm("15:00", client);
-  await expect(book.confirmation()).toBeVisible();
+  await book.confirm(original, client);
+  await expect(book.confirmation).toBeVisible();
 
   await staff.login("ADMIN");
   await staff.openCalendar(date);
-  await expect(staff.calendarHeading()).toBeVisible();
+  await expect(staff.calendarHeading).toBeVisible();
   await expectNoPageOverflow(page);
   await staff.clientLink(client.name).click();
-  await expect(staff.startTime()).toHaveAttribute("datetime", original);
+  await expect(staff.startTime).toHaveAttribute("datetime", original);
   await expect(staff.clientDetail(client.phone)).toBeVisible();
   await expect(staff.clientDetail(client.email)).toBeVisible();
   expect(await api.availableStarts(date)).not.toContain(original);
 
   await staff.openMove();
   await expectNoPageOverflow(page);
-  await staff.moveTo("16:00");
-  await expect(staff.startTime()).toHaveAttribute("datetime", moved);
+  await staff.moveTo(moved);
+  await expect(staff.startTime).toHaveAttribute("datetime", moved);
   const afterMove = await api.availableStarts(date);
   expect(afterMove).toContain(original);
   expect(afterMove).not.toContain(moved);
 
   await staff.cancel();
-  await expect(staff.status("Скасовано")).toBeVisible();
+  await expect(staff.status).toHaveText("Скасовано");
   expect(await api.availableStarts(date)).toContain(moved);
 });
 
@@ -53,13 +53,13 @@ test("Q01-02 · a barber sees only their appointments and no customer contacts",
     date,
     "14:00",
     ownClient,
-    catalog.owner.id,
+    catalog.ownerId,
   );
   const other = await api.seedAppointment(
     date,
     "14:00",
     otherClient,
-    catalog.other.id,
+    catalog.otherId,
   );
 
   await staff.openAppointment(own.id);

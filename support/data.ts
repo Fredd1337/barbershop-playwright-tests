@@ -3,9 +3,8 @@ import { randomInt, randomUUID } from "node:crypto";
 export const catalog = {
   locationId: 101,
   serviceId: 101,
-  owner: { id: 101, name: "Test Barber One" },
-  other: { id: 102, name: "Test Barber Two" },
-  serviceName: "Test Haircut",
+  ownerId: 101,
+  otherId: 102,
 };
 export const timezone = "Europe/Kyiv";
 

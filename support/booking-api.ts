@@ -23,13 +23,13 @@ export class BookingApi {
     };
   }
 
-  async slots(date: string, barberId = catalog.owner.id) {
+  async slots(date: string, barberId = catalog.ownerId) {
     return this.request.get("/api/booking/slots", {
       params: this.query(date, barberId),
     });
   }
 
-  async availableStarts(date: string, barberId = catalog.owner.id) {
+  async availableStarts(date: string, barberId = catalog.ownerId) {
     const response = await this.slots(date, barberId);
     if (!response.ok())
       throw new Error(
@@ -43,7 +43,7 @@ export class BookingApi {
     date: string,
     time: string,
     contact: Contact,
-    barberId = catalog.owner.id,
+    barberId = catalog.ownerId,
   ) {
     return this.request.post("/api/booking/appointments", {
       data: {
