@@ -6,6 +6,7 @@
     "noUncheckedIndexedAccess": true,
     "paths": { "@/*": ["./*"] },
     "noEmit": true,
+    "resolveJsonModule": true,
     "types": ["node"],
     "skipLibCheck": true
   },

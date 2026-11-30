@@ -1,3 +1,5 @@
+export const previewMode = process.env.E2E_PREVIEW === '1';
+
 const target = new URL(process.env.E2E_BASE_URL ?? 'http://localhost:3100');
 if (
   target.protocol !== 'http:' ||
@@ -9,4 +11,6 @@ if (
   );
 }
 
-export const targetUrl = target.origin;
+export const targetUrl = previewMode
+  ? 'https://cabinet74-preview.barbershop-project.workers.dev'
+  : target.origin;

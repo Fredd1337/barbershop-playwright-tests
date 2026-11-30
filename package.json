@@ -8,7 +8,8 @@
   "scripts": {
     "test": "playwright test",
     "check": "tsc --noEmit && eslint . --max-warnings=0 && prettier --check .",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "test:preview": "E2E_PREVIEW=1 playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
