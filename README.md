@@ -51,7 +51,7 @@ The suite generates synthetic customer data and reserves a different Monday for 
 
 ## Smoke test the hosted preview
 
-The **Browser smoke against Cloudflare preview** job runs Chromium after pushes to `main` and manual workflow dispatches. It checks public pages, the staff login screen, and the guest redirect with read-only browser traffic. Reports are attached to the Actions run.
+The **Browser smoke against Cloudflare preview** job runs Chromium after pushes to `main` and manual workflow dispatches. To run smoke tests with the pinned Playwright Docker image, select `browser_setup: image` in **Checks → Run workflow**. The job checks public pages, the staff login screen, and the guest redirect with read-only browser traffic. Reports are attached to the Actions run.
 
 ```sh
 npm run test:preview
