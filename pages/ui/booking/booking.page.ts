@@ -4,6 +4,9 @@ import { SelectControl } from '@/components/ui/select.component';
 
 export class BookingPage {
   readonly confirmation: Locator;
+  readonly nameInput: Locator;
+  readonly fillSavedContactButton: Locator;
+  readonly forgetContactButton: Locator;
   private readonly barberSelect: SelectControl;
   private readonly serviceSelect: SelectControl;
   private readonly dateValue: Locator;
@@ -11,7 +14,6 @@ export class BookingPage {
   private readonly nextMonth: Locator;
   private readonly findSlotsButton: Locator;
   private readonly contactGroup: Locator;
-  private readonly nameInput: Locator;
   private readonly phoneInput: Locator;
   private readonly emailInput: Locator;
   private readonly confirmButton: Locator;
@@ -30,6 +32,12 @@ export class BookingPage {
     });
     this.contactGroup = page.getByRole('group', { name: 'Час і контакти' });
     this.nameInput = page.getByLabel('Ім’я', { exact: true });
+    this.fillSavedContactButton = page.getByRole('button', {
+      name: 'Підставити збережені контакти',
+    });
+    this.forgetContactButton = page.getByRole('button', {
+      name: 'Забути контакти',
+    });
     this.phoneInput = page.getByLabel('Телефон', { exact: true });
     this.emailInput = page.getByLabel('Електронна пошта (необов’язково)');
     this.confirmButton = page.getByRole('button', {

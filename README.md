@@ -2,7 +2,7 @@
 
 [![Checks](https://github.com/Fredd1337/barbershop-playwright-tests/actions/workflows/checks.yml/badge.svg)](https://github.com/Fredd1337/barbershop-playwright-tests/actions/workflows/checks.yml)
 
-A QA automation portfolio covering public appointment booking and staff workflows. The [Python + pytest suite](https://github.com/Fredd1337/barbershop-pytest-tests) covers the same cases against the same application.
+A QA automation portfolio covering public appointment booking and staff workflows. The [Python + pytest suite](https://github.com/Fredd1337/barbershop-pytest-tests) covers the shared booking and staff cases against the same application.
 
 Explore the application on Cloudflare preview. [Public website](https://cabinet74-preview.barbershop-project.workers.dev/) · [Admin login](https://cabinet74-preview.barbershop-project.workers.dev/admin/login)
 
@@ -25,6 +25,7 @@ Explore the application on Cloudflare preview. [Public website](https://cabinet7
 | Q01-03 | Two simultaneous requests for one slot yield one confirmation and one conflict. The reserved slot disappears from availability.                                                |    ✓     |                  |                  |                  |
 | Q01-04 | A service can finish at the start of a break. A booking that overlaps that break is rejected.                                                                                  |    ✓     |                  |                  |                  |
 | Q01-05 | Availability rejects malformed dates. Availability and reservation both reject past dates.                                                                                     |    ✓     |                  |                  |                  |
+| Q01-06 | Forgetting a saved booking contact returns keyboard focus to the name field, preserves the current name, and removes the saved contact for the next visit.                     |          |        ✓         |        ✓         |        ✓         |
 
 ### UI smoke suite
 
@@ -35,7 +36,7 @@ Explore the application on Cloudflare preview. [Public website](https://cabinet7
 | Authenticated admin            | Calendar, overview, catalog, services, barbers, schedule, gallery, moderation, appointments, and client history render their key controls with synthetic data. | Chromium and both WebKit sizes |                |
 | Review invitations             | The review form renders and the legacy invitation URL redirects to it.                                                                                         | Chromium and both WebKit sizes |                |
 
-The suite checks for horizontal page overflow. The full matrix runs **36 test executions** on a disposable database across HTTP API, Chromium, and WebKit at 393 × 852 and 440 × 956. The [hosted preview job](#smoke-test-the-hosted-preview) runs **7 read-only smoke tests** in Chromium.
+The suite checks for horizontal page overflow. The full matrix runs **39 test executions** on a disposable database across HTTP API, Chromium, and WebKit at 393 × 852 and 440 × 956. The [hosted preview job](#smoke-test-the-hosted-preview) runs **7 read-only smoke tests** in Chromium.
 
 ## Test environment
 
