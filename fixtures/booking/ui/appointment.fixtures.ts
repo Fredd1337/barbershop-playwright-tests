@@ -3,7 +3,7 @@ import type { BookingModel } from '@/api-methods/booking/bookingModel';
 import type { FixtureFn } from '@/fixtures/shared/fixtureTypes';
 import { BookingLifecycleFlow } from '@/flows/ui/booking/bookingLifecycle.flow';
 import { StaffAccessFlow } from '@/flows/ui/booking/staffAccess.flow';
-import { monday } from '@/helpers/booking/time';
+import { bookingDayForAttempt } from '@/helpers/booking/time';
 import { BookingPage } from '@/pages/ui/booking/booking.page';
 import { StaffPage } from '@/pages/ui/booking/staff.page';
 
@@ -36,7 +36,7 @@ export const appointmentFixtures: {
     const week = weekByProject.get(testInfo.project.name);
     if (week === undefined)
       throw new Error(`Assign a booking week to ${testInfo.project.name}.`);
-    await use(monday(week));
+    await use(bookingDayForAttempt(week, testInfo.retry));
   },
   bookingPage: async ({ page }, use) => {
     await use(new BookingPage(page));

@@ -1,7 +1,7 @@
 import type { BookingModel } from '@/api-methods/booking/bookingModel';
 import type { FixtureFn } from '@/fixtures/shared/fixtureTypes';
 import { BookingApiFlow } from '@/flows/api/booking/bookingApi.flow';
-import { monday } from '@/helpers/booking/time';
+import { bookingDayForAttempt } from '@/helpers/booking/time';
 
 export const bookingApiFlowFixtures: {
   bookingDate: FixtureFn<string>;
@@ -10,8 +10,8 @@ export const bookingApiFlowFixtures: {
     { bookingModel: BookingModel; bookingDate: string }
   >;
 } = {
-  bookingDate: async ({}, use) => {
-    await use(monday(0));
+  bookingDate: async ({}, use, testInfo) => {
+    await use(bookingDayForAttempt(0, testInfo.retry));
   },
   bookingApiFlow: async ({ bookingModel, bookingDate }, use) => {
     await use(new BookingApiFlow(bookingModel, bookingDate));
