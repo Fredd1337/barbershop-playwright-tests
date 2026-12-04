@@ -37,11 +37,20 @@ export class BookingModel {
     contact: Contact,
     barberId = catalog.ownerId,
   ) {
+    return this.reserveAt(date, slotStart(date, time), contact, barberId);
+  }
+
+  async reserveAt(
+    date: string,
+    startsAt: string,
+    contact: Contact,
+    barberId = catalog.ownerId,
+  ) {
     return this.request.post('/api/booking/appointments', {
       data: {
         ...this.query(date, barberId),
         ...contact,
-        startsAt: slotStart(date, time),
+        startsAt,
       },
     });
   }
