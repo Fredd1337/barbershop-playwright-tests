@@ -9,11 +9,11 @@ export function dateOffset(days: number, now = new Date()) {
   return utc.toISOString().slice(0, 10);
 }
 
-export function monday(week: number) {
+export function bookingDayForAttempt(week: number, retry: number) {
   const now = new Date();
   const earliest = dateOffset(1, now);
   const weekday = new Date(earliest + 'T00:00:00Z').getUTCDay();
-  return dateOffset(1 + ((8 - weekday) % 7) + week * 7, now);
+  return dateOffset(1 + ((8 - weekday) % 7) + week * 7 + retry, now);
 }
 
 export function slotStart(date: string, time: string) {

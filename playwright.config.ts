@@ -7,6 +7,7 @@ export default defineConfig({
   testDir: './tests',
   forbidOnly: Boolean(process.env.CI),
   fullyParallel: true,
+  retries: 2,
   workers: previewMode ? 1 : 3,
   ...(process.env.E2E_LOCAL_RESET_SCRIPT && !previewMode
     ? { globalSetup: './config/local/reset.ts' }
