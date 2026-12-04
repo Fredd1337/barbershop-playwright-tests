@@ -11,7 +11,6 @@ export function customer(): Contact {
 }
 
 export const bookingCases = {
-  concurrentStart: '10:00',
   lastStartBeforeBreak: '12:15',
   overlappingStart: '12:30',
   breakStart: '13:00',

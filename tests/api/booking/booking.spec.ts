@@ -4,12 +4,13 @@ import { bookingCases } from '@/test-data/booking';
 test('Q01-03 · concurrent requests produce one appointment and one conflict', async ({
   bookingApiFlow,
 }) => {
-  await test.step('The barber has a free slot', () =>
-    bookingApiFlow.expectAvailable(bookingCases.concurrentStart));
-  await test.step('Only one simultaneous reservation succeeds', () =>
-    bookingApiFlow.expectOneReservationWins(bookingCases.concurrentStart));
+  const startsAt =
+    await test.step('Find the first free slot for the barber', () =>
+      bookingApiFlow.firstAvailableStart());
+  await test.step(`Only one simultaneous reservation at ${startsAt} succeeds`, () =>
+    bookingApiFlow.expectOneReservationWins(startsAt));
   await test.step('The reserved slot disappears from availability', () =>
-    bookingApiFlow.expectUnavailable(bookingCases.concurrentStart));
+    bookingApiFlow.expectUnavailable(startsAt));
 });
 
 test('Q01-04 · a service may end at closing but cannot cross a break', async ({

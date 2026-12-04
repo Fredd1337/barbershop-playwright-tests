@@ -36,29 +36,28 @@ export class BookingApiFlow {
     };
   }
 
-  async expectAvailable(time: string) {
-    expect(await this.api.availableStarts(this.date)).toContain(
-      slotStart(this.date, time),
-    );
+  async firstAvailableStart() {
+    const [startsAt] = await this.api.availableStarts(this.date);
+    if (!startsAt)
+      throw new Error(`No available booking slots on ${this.date}.`);
+    return startsAt;
   }
 
-  async expectUnavailable(time: string) {
-    expect(await this.api.availableStarts(this.date)).not.toContain(
-      slotStart(this.date, time),
-    );
+  async expectUnavailable(startsAt: string) {
+    expect(await this.api.availableStarts(this.date)).not.toContain(startsAt);
   }
 
-  async expectOneReservationWins(time: string) {
+  async expectOneReservationWins(startsAt: string) {
     const [first, second] = await Promise.all([
-      this.api.reserve(this.date, time, customer()),
-      this.api.reserve(this.date, time, customer()),
+      this.api.reserveAt(this.date, startsAt, customer()),
+      this.api.reserveAt(this.date, startsAt, customer()),
     ]);
     const [saved, conflict] =
       first.status() <= second.status() ? [first, second] : [second, first];
 
     expect([saved.status(), conflict.status()]).toEqual([201, 409]);
     expect(await saved.json()).toMatchObject({
-      startsAt: slotStart(this.date, time),
+      startsAt,
       status: 'CONFIRMED',
     });
     expect(await conflict.json()).toMatchObject({
@@ -102,11 +101,7 @@ export class BookingApiFlow {
   async expectPastDateRejected() {
     const past = dateOffset(-1);
     const availability = await this.api.slots(past);
-    const reservation = await this.api.reserve(
-      past,
-      bookingCases.concurrentStart,
-      customer(),
-    );
+    const reservation = await this.api.reserve(past, '10:00', customer());
 
     for (const response of [availability, reservation]) {
       expect(response.status()).toBe(400);
